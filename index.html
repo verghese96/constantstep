@@ -15,11 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0F2B33;
+  --ink:#0F2C34;
   --teal:#1E3F47;
   --mist:#D6DEE1;
-  --paper:#F5F6F7;
-  --gold:#D4A23C;
+  --paper:#FDFAF5;
+  --gold:#D7A230;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -38,11 +38,9 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2
 header,main,footer{width:100%;max-width:1040px;margin:0 auto;padding-left:32px;padding-right:32px}
 
 header{padding-top:36px;display:flex;align-items:center;gap:16px}
-.mark{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-.mark i{display:block;height:6px;background:var(--paper)}
-.mark i:nth-child(1){width:26px}
-.mark i:nth-child(2){width:36px}
-.mark i:nth-child(3){width:44px;background:var(--gold)}
+.mark{display:block;height:38px;width:auto;flex:none}
+.mark .c{fill:var(--paper)}
+.mark .g{fill:var(--gold)}
 .wordmark{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.05;letter-spacing:.06em;text-transform:uppercase}
 .wordmark span{display:block}
 
@@ -53,13 +51,12 @@ h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(44px,7vw
 .contact{display:inline-block;font-weight:500;color:var(--ink);background:var(--gold);padding:13px 22px;border-radius:6px;text-decoration:none}
 .contact:hover{background:#e0b254}
 
-/* A solid staircase that builds from the bottom up; the base step is gold, like the logo */
-.steps{display:flex;flex-direction:column;gap:8px;width:100%}
+/* The logo's staircase: three bars, flush right, gold base. Widths are the logo's own 107 : 183 : 252 */
+.steps{display:flex;flex-direction:column;align-items:flex-end;gap:11px;width:100%}
 .step{height:40px;background:var(--paper);transform-origin:left center;animation:build .6s cubic-bezier(.2,.7,.2,1) both}
-.step:nth-child(1){width:30%;animation-delay:1.45s}
-.step:nth-child(2){width:52%;animation-delay:1.0s}
-.step:nth-child(3){width:74%;animation-delay:.55s}
-.step:nth-child(4){width:96%;background:var(--gold);animation-delay:.1s}
+.step:nth-child(1){width:42.5%;animation-delay:1.0s}
+.step:nth-child(2){width:72.6%;animation-delay:.55s}
+.step:nth-child(3){width:100%;background:var(--gold);animation-delay:.1s}
 @keyframes build{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 
 footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,225,.15);font-size:13px;color:var(--mist);opacity:.8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -68,6 +65,7 @@ footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,22
   header,main,footer{padding-left:22px;padding-right:22px}
   main{grid-template-columns:1fr;gap:44px;align-items:start}
   .steps{order:-1;max-width:320px}
+  .steps{gap:8px}
   .step{height:28px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -77,7 +75,7 @@ footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,22
 </head>
 <body>
 <header>
-  <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="mark" viewBox="0 0 252 163" aria-hidden="true"><rect class="c" x="145" y="0" width="107" height="45"/><rect class="c" x="69" y="58" width="183" height="46"/><rect class="g" x="0" y="117" width="252" height="46"/></svg>
   <div class="wordmark"><span>Constant</span><span>Step</span></div>
 </header>
 
@@ -89,7 +87,6 @@ footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,22
     <a class="contact" href="mailto:verghese@constantstep.com">verghese@constantstep.com</a>
   </div>
   <div class="steps" aria-hidden="true">
-    <div class="step"></div>
     <div class="step"></div>
     <div class="step"></div>
     <div class="step"></div>
