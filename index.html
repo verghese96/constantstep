@@ -7,7 +7,9 @@
 <meta name="description" content="Constant Step: practical systems and continuous improvement for small businesses. Something is brewing, one step at a time.">
 <meta property="og:title" content="Constant Step">
 <meta property="og:description" content="Practical systems. Continuous improvement. Something is brewing.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2B33'/%3E%3Crect x='6' y='7' width='20' height='4' fill='%23F5F6F7'/%3E%3Crect x='6' y='14' width='14' height='4' fill='%23F5F6F7'/%3E%3Crect x='6' y='21' width='8' height='4' fill='%23D4A23C'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -35,13 +37,14 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2
 
 header,main,footer{width:100%;max-width:1040px;margin:0 auto;padding-left:32px;padding-right:32px}
 
-header{padding-top:36px;display:flex;align-items:center;gap:14px}
-.mark{width:34px;height:28px;display:flex;flex-direction:column;gap:5px}
-.mark i{display:block;height:5px;background:var(--paper)}
-.mark i:nth-child(1){width:34px}
-.mark i:nth-child(2){width:24px}
-.mark i:nth-child(3){width:14px;background:var(--gold)}
-.wordmark{font-family:'DM Serif Display',serif;font-size:21px;letter-spacing:.01em}
+header{padding-top:36px;display:flex;align-items:center;gap:16px}
+.mark{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.mark i{display:block;height:6px;background:var(--paper)}
+.mark i:nth-child(1){width:26px}
+.mark i:nth-child(2){width:36px}
+.mark i:nth-child(3){width:44px;background:var(--gold)}
+.wordmark{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.05;letter-spacing:.06em;text-transform:uppercase}
+.wordmark span{display:block}
 
 main{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding-top:48px;padding-bottom:48px}
 h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(44px,7vw,76px);line-height:1.04;margin-bottom:24px}
@@ -49,16 +52,14 @@ h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(44px,7vw
 .line{font-size:15px;color:var(--mist);opacity:.8;max-width:34em;margin-bottom:36px}
 .contact{display:inline-block;font-weight:500;color:var(--ink);background:var(--gold);padding:13px 22px;border-radius:6px;text-decoration:none}
 .contact:hover{background:#e0b254}
-.follow{margin-top:22px;font-size:14px;color:var(--mist)}
-.follow a{color:var(--paper);text-decoration-color:var(--gold);text-underline-offset:4px}
 
-/* The one memorable thing: a staircase that builds itself, with the next step still empty */
-.steps{display:flex;flex-direction:column;gap:14px;width:100%}
-.step{height:34px;background:var(--paper);transform-origin:left center;animation:build .7s cubic-bezier(.2,.7,.2,1) both}
-.step:nth-child(1){width:30%;animation-delay:.2s}
-.step:nth-child(2){width:52%;animation-delay:.55s}
-.step:nth-child(3){width:74%;animation-delay:.9s}
-.step.next{width:96%;background:transparent;border:2px dashed var(--gold);animation-delay:1.25s}
+/* A solid staircase that builds from the bottom up; the base step is gold, like the logo */
+.steps{display:flex;flex-direction:column;gap:8px;width:100%}
+.step{height:40px;background:var(--paper);transform-origin:left center;animation:build .6s cubic-bezier(.2,.7,.2,1) both}
+.step:nth-child(1){width:30%;animation-delay:1.45s}
+.step:nth-child(2){width:52%;animation-delay:1.0s}
+.step:nth-child(3){width:74%;animation-delay:.55s}
+.step:nth-child(4){width:96%;background:var(--gold);animation-delay:.1s}
 @keyframes build{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 
 footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,225,.15);font-size:13px;color:var(--mist);opacity:.8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -67,7 +68,7 @@ footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,22
   header,main,footer{padding-left:22px;padding-right:22px}
   main{grid-template-columns:1fr;gap:44px;align-items:start}
   .steps{order:-1;max-width:320px}
-  .step{height:26px}
+  .step{height:28px}
 }
 @media (prefers-reduced-motion:reduce){
   .step{animation:none}
@@ -77,7 +78,7 @@ footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,22
 <body>
 <header>
   <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
-  <span class="wordmark">Constant Step</span>
+  <div class="wordmark"><span>Constant</span><span>Step</span></div>
 </header>
 
 <main>
@@ -86,13 +87,12 @@ footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,22
     <p class="lede">Constant Step helps small businesses use technology to take the repetitive work off their plates, without needing an engineer on staff.</p>
     <p class="line">The site is being built a little at a time. In the meantime, if you have a process that eats your week, I’d like to hear about it.</p>
     <a class="contact" href="mailto:verghese@constantstep.com">verghese@constantstep.com</a>
-    <p class="follow">Want to see how I work? Follow the experiments at <a href="https://introduction.ofverghese.com">introduction.ofverghese.com</a>.</p>
   </div>
   <div class="steps" aria-hidden="true">
     <div class="step"></div>
     <div class="step"></div>
     <div class="step"></div>
-    <div class="step next"></div>
+    <div class="step"></div>
   </div>
 </main>
 
