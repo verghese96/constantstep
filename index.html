@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Constant Step</title>
-<meta name="description" content="Constant Step: practical systems and continuous improvement for small businesses. Something is brewing, one step at a time.">
+<meta name="description" content="Constant Step: practical software for small businesses. Built one step at a time.">
 <meta property="og:title" content="Constant Step">
-<meta property="og:description" content="Practical systems. Continuous improvement. Something is brewing.">
+<meta property="og:description" content="What if software could be built only to serve you? Practical systems for small businesses.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0F2C34;
@@ -27,7 +27,7 @@ body{
   background:var(--ink);
   color:var(--paper);
   font-family:'Inter',system-ui,sans-serif;
-  line-height:1.6;
+  line-height:1.65;
   -webkit-font-smoothing:antialiased;
   display:flex;
   flex-direction:column;
@@ -37,35 +37,73 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2
 
 header,main,footer{width:100%;max-width:1040px;margin:0 auto;padding-left:32px;padding-right:32px}
 
-header{padding-top:36px;display:flex;align-items:center;gap:16px}
-.mark{display:block;height:38px;width:auto;flex:none}
-.mark .c{fill:var(--paper)}
-.mark .g{fill:var(--gold)}
-.wordmark{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.05;letter-spacing:.06em;text-transform:uppercase}
-.wordmark span{display:block}
+/* Header with the stacked logo lockup and a clean sans tagline */
+header{padding-top:44px;display:flex;align-items:flex-start;gap:18px}
+.logo-mark{display:block;height:48px;width:auto;flex:none}
+.logo-mark .c{fill:var(--paper)}
+.logo-mark .g{fill:var(--gold)}
+.logo-text{display:flex;flex-direction:column;gap:5px;margin-top:-2px}
+.logo-title{
+  font-family:'DM Serif Display',serif;
+  font-weight:400;
+  font-size:24px;
+  line-height:0.95;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:var(--paper);
+}
+.logo-title span{display:block}
+.logo-tagline{
+  font-family:'Inter',system-ui,sans-serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:11.5px;
+  line-height:1.25;
+  letter-spacing:.03em;
+  color:var(--mist);
+  opacity:.92;
+}
 
 main{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding-top:48px;padding-bottom:48px}
-h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(44px,7vw,76px);line-height:1.04;margin-bottom:24px}
-.lede{font-size:18px;color:var(--mist);max-width:30em;margin-bottom:14px}
-.line{font-size:15px;color:var(--mist);opacity:.8;max-width:34em;margin-bottom:36px}
-.contact{display:inline-block;font-weight:500;color:var(--ink);background:var(--gold);padding:13px 22px;border-radius:6px;text-decoration:none}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid rgba(215,162,48,.35);
+  padding:4px 10px;
+  border-radius:100px;
+  margin-bottom:20px;
+}
+h1{font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(36px,5.4vw,56px);line-height:1.1;letter-spacing:-0.025em;margin-bottom:16px}
+.lede{font-size:18px;color:var(--paper);max-width:33em;margin-bottom:14px}
+.line{font-size:15.5px;color:var(--mist);max-width:38em;margin-bottom:14px}
+.contact{display:inline-block;margin-top:20px;font-weight:500;color:var(--ink);background:var(--gold);padding:13px 22px;border-radius:6px;text-decoration:none}
 .contact:hover{background:#e0b254}
 
 /* The logo's staircase: three bars, flush right, gold base. Widths are the logo's own 107 : 183 : 252 */
 .steps{display:flex;flex-direction:column;align-items:flex-end;gap:11px;width:100%}
-.step{height:40px;background:var(--paper);transform-origin:left center;animation:build .6s cubic-bezier(.2,.7,.2,1) both}
+.step{height:40px;background:var(--paper);transform-origin:right center;animation:build .6s cubic-bezier(.2,.7,.2,1) both}
 .step:nth-child(1){width:42.5%;animation-delay:1.0s}
 .step:nth-child(2){width:72.6%;animation-delay:.55s}
 .step:nth-child(3){width:100%;background:var(--gold);animation-delay:.1s}
 @keyframes build{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 
-footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,225,.15);font-size:13px;color:var(--mist);opacity:.8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer{position:relative;padding-top:20px;padding-bottom:32px;font-size:13px;color:var(--mist);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid rgba(214,222,225,.18)}
 
 @media (max-width:760px){
+  footer::before{left:22px;right:22px}
   header,main,footer{padding-left:22px;padding-right:22px}
-  main{grid-template-columns:1fr;gap:44px;align-items:start}
-  .steps{order:-1;max-width:320px}
-  .steps{gap:8px}
+  header{padding-top:32px;gap:14px}
+  .logo-mark{height:40px}
+  .logo-title{font-size:20px}
+  .logo-tagline{font-size:10.5px}
+  main{grid-template-columns:1fr;gap:40px;align-items:start;padding-top:28px}
+  .steps{order:-1;max-width:320px;gap:8px}
   .step{height:28px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -75,17 +113,28 @@ footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,22
 </head>
 <body>
 <header>
-  <svg class="mark" viewBox="0 0 252 163" aria-hidden="true"><rect class="c" x="145" y="0" width="107" height="45"/><rect class="c" x="69" y="58" width="183" height="46"/><rect class="g" x="0" y="117" width="252" height="46"/></svg>
-  <div class="wordmark"><span>Constant</span><span>Step</span></div>
+  <svg class="logo-mark" viewBox="0 0 252 163" aria-hidden="true">
+    <rect class="c" x="145" y="0" width="107" height="45"/>
+    <rect class="c" x="69" y="58" width="183" height="46"/>
+    <rect class="g" x="0" y="117" width="252" height="46"/>
+  </svg>
+  <div class="logo-text">
+    <div class="logo-title"><span>CONSTANT</span><span>STEP</span></div>
+    <div class="logo-tagline">Practical systems. Continuous improvement.</div>
+  </div>
 </header>
 
 <main>
-  <div>
-    <h1>Something’s brewing.</h1>
-    <p class="lede">Constant Step helps small businesses use technology to take the repetitive work off their plates, without needing an engineer on staff.</p>
-    <p class="line">The site is being built a little at a time. In the meantime, if you have a process that eats your week, I’d like to hear about it.</p>
-    <a class="contact" href="mailto:verghese@constantstep.com">verghese@constantstep.com</a>
-  </div>
+<div>
+  <span class="status-pill">Built one step at a time</span>
+
+  <h1>Software, shaped around your day.</h1>
+  <p class="lede">Constant Step helps small businesses make better use of technology, without making work more complicated.</p>
+  <p class="line">From simplifying workflows to building practical tools, together, we can find ways to make everyday work easier, giving your team more time and space to focus on what matters.</p>
+  <p class="line">Technology shouldn't be intimidating. Sometimes all it takes is the right tools, a little guidance and curiosity about what's possible.</p>
+  <p class="lede">It often starts with a simple question: what if?</p>
+  <a class="contact" href="mailto:verghese@constantstep.com">Bring me your 'what if'</a>
+</div>
   <div class="steps" aria-hidden="true">
     <div class="step"></div>
     <div class="step"></div>
@@ -94,8 +143,8 @@ footer{padding-top:20px;padding-bottom:32px;border-top:1px solid rgba(214,222,22
 </main>
 
 <footer>
-  <span>Practical systems. Continuous improvement.</span>
-  <span>Singapore</span>
+  <span>© 2026 Constant Step</span>
+  <span>Run by P A Verghese · Singapore</span>
 </footer>
 </body>
 </html>
